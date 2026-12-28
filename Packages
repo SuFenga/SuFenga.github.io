@@ -35,6 +35,42 @@ MD5sum: eac34afdf9d031cad95210be90313cae
 SHA1: a69f4c6cc9ecb00cfe0fb6f16c75cfe1dba81378
 SHA256: cb816c47242ad4a53c290f4ca80d98a6d1376e05f542fbf4f70dab28237e989f
 
+Package: com.axs.zzfilter
+Name: ZZFilter
+Description: 转转筛选助手
+ * 1.先输入需要搜索的商品名称，进入页面后，长按悬浮球（或点面板「开始爬取」）自动抓取全数据
+ * 2.按机型/电池/系统版本/成色/内存筛选
+ * 3.支持单条复制链接、单条打开详情页与一键复制全部链接 
+Maintainer: Axs <qiaozhani000@163.com>
+Author: Axs <qiaozhani000@163.com>
+Section: APP
+Depends: mobilesubstrate (>= 0.9.5000)
+Icon: https://axs66.github.io/pro/icon/zzfilter.png
+Sileodepiction: https://axs66.github.io/pro/sileodepiction/zzfilter/js.json
+Architecture: iphoneos-arm64
+Version: 5.2.0-8
+Installed-Size: 372
+Filename: ./APP/转转助手.deb
+Size: 63778
+MD5sum: 392a4d7a772fd251206f2fabd853c3f5
+SHA1: 978f82fd672bb85c3e151567387cab4866f4db70
+SHA256: 2a646a8a325d06950b936af43eff2a7df1450afc86843675fd51a091aebdffe8
+
+Package: im.mjh.xianyuadblock.roothide
+Name: 闲鱼助手 (Roothide)
+Description: 闲鱼广告与页面净化、后台原样编辑商品、会员经验领取、任务控制及逐件运行记录。
+Author: junhong
+Maintainer: junhong
+Section: APP
+Architecture: iphoneos-arm64e
+Version: 3.3.3
+Installed-Size: 2764
+Filename: ./APP/闲鱼助手.deb
+Size: 927082
+MD5sum: cd43f0c83c3888af83d9c45e4d8a6faa
+SHA1: 7a9a66fca7cfcbd79cebd7f219e8953c182802dc
+SHA256: 5d06749c55fafa3845cc8d8d4ef954bf58a5aca1b9ff51731976e255fea9a4e8
+
 Package: com.7513.xmastree
 Name: XmasTree
 Version: 1.0

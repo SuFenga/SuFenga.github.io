@@ -1,25 +1,25 @@
 Architectures: iphoneos-arm iphoneos-arm64 iphoneos-arm64e
 Codename: sufenga
 Components: main
-Date: Mon, 28 Dec 2026 07:48:41 +0000
+Date: Mon, 28 Dec 2026 07:50:20 +0000
 Description: SuFenga Sileo repository
 Label: SuFenga Source
 Origin: SuFenga Source
 Suite: stable
 Version: 1.0
 MD5Sum:
- 55a32953cad8ea2495ce0d6f07a2a543             2595 Packages
- 0cbd1608fe0e80eb62ea78576d7dd818             1571 Packages.gz
- 9272a3ce32f24ddbd53368535e7e2912              242 Release
+ 597d9f5a1d797769a14f19bd1f96072a             3987 Packages
+ 4d9cb6a5a380cb17cad9d508045b3d4b             2259 Packages.gz
+ 9d4bf9e2010744d9d64c2e2a0a14c191              242 Release
 SHA1:
- 90e9930c2e005c540e57689d15bd063d222fadb7             2595 Packages
- 61674a209f15e3dccdd152bb80e39e692ca8d2f3             1571 Packages.gz
- 6091d37766219eebd43186442bf19a0fd866cc5e              242 Release
+ f39f82e8887a77636266d5f1fc9a667bc5d7a1bc             3987 Packages
+ 8cd183ee4cee30a6997591c79dd002adaa572855             2259 Packages.gz
+ 3f478a930e95115404feb7a418ba8a045a331e41              242 Release
 SHA256:
- 84f1743a9926bd2742efe99475651064d42aa2a76494b994917049f03fe6622a             2595 Packages
- 5c682331905ba5cf6fc0d5ae05135a148c054a2c28313c4ea502d50c895c41f8             1571 Packages.gz
- e215b1b859392030b06a90296b1c38adfc4fc9246793f3f28ec16d5b4094e833              242 Release
+ fb2a24b55091438e15e19f1c235abefe72ea83a4915cbc65a8eb4b30ddd992a4             3987 Packages
+ 14f9f99124fc6c09ff7e17554ca568d0b75735204512db93401ad408fc8e244e             2259 Packages.gz
+ a61385bb97b3c11b8b06042b3ce8e53eabd39fa521aa19c52ecc4fc211bc7ce5              242 Release
 SHA512:
- 9285bd7aeb7f15698bf345afaded2b574fb473643464cf98289ce98fa3fb06b2a51221112fef21341e6e345df7c0e364d34e7a8024310820cdf61423df93ceb3             2595 Packages
- d8b0eea6dd2f23c93fa27bf8fcbc89b03c5bec85ac8ed3ffa7166051e1e07cb032c04f00dc603143b2bd5a83b0c2eb25e8a87521744b568dfc8a9aa3841db21e             1571 Packages.gz
- 8375941190804dc3292e01d02907d59145190393da23f4608e8ca98ff93a333185bf93244ad1373274efce8ab9a639fbc6d04e0f9b89d04613b9bbaba68bc395              242 Release
+ 593814dedebbf61cc658e73da58830113afb5ac658044a287f2b89c71926f2b6bbff6210c1f9482dbe925a37a9bf25b5a2f483889e9e753b340c877758153a79             3987 Packages
+ 1bf6f5b4219f347f1724c45cb38fc8add86567122ff5b946a16f08f918f3298ddb97ccccddb73ee7215dcae0946dd0015b1742ea19fda10a1b7aea945f16cac5             2259 Packages.gz
+ f4d45a04db159eb86b5c7427b71c9f3309ed929a77cdd1f00e0ef6ea132d61d33a9a4be5c46a9911f1c2b77fca103e690326b123fe34df8361591fad2e3ad20d              242 Release
