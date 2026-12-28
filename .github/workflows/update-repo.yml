@@ -23,10 +23,91 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y dpkg-dev apt-utils gzip
 
-      - name: 生成 Packages
+      - name: 生成分类索引
         run: |
-          chmod +x update-repo.sh
-          ./update-repo.sh
+          set -euo pipefail
+
+          OVERRIDE="override"
+          PACKAGES="Packages"
+          PACKAGES_GZ="Packages.gz"
+          TMP_DIR=".tmp-deb"
+
+          EXCLUDE_DIRS=(
+            ".git"
+            ".github"
+            ".jekyll-cache"
+            "_site"
+            "node_modules"
+            ".tmp-deb"
+          )
+
+          is_excluded() {
+            local path="$1"
+            for dir in "${EXCLUDE_DIRS[@]}"; do
+              [[ "$path" == "$dir" || "$path" == "$dir"/* ]] && return 0
+            done
+            return 1
+          }
+
+          rm -rf "$TMP_DIR"
+          mkdir -p "$TMP_DIR"
+
+          : > "$OVERRIDE"
+
+          find . -type f -name "*.deb" -print0 | while IFS= read -r -d '' deb; do
+            rel="${deb#./}"
+
+            category="$(printf '%s\n' "$rel" | awk -F/ 'NF > 1 {print $1} NF == 1 {print "Other"}')"
+
+            if is_excluded "$category"; then
+              continue
+            fi
+
+            work="$TMP_DIR/$(printf '%s' "$rel" | sha256sum | awk '{print $1}')"
+            mkdir -p "$work"
+
+            ar x "$deb" --output "$work"
+
+            control_file=""
+            for candidate in "$work"/control.tar.* "$work"/control; do
+              [[ -f "$candidate" ]] || continue
+
+              case "$candidate" in
+                *.tar.gz) tar -xzf "$candidate" -C "$work" ;;
+                *.tar.xz) tar -xJf "$candidate" -C "$work" ;;
+                *.tar.zst) zstd -dc "$candidate" | tar -xf - -C "$work" ;;
+                *) cp "$candidate" "$work/control" ;;
+              esac
+
+              if [[ -f "$work/control" ]]; then
+                control_file="$work/control"
+                break
+              fi
+            done
+
+            if [[ -z "$control_file" ]]; then
+              echo "无法读取 control：$rel" >&2
+              continue
+            fi
+
+            pkg="$(awk 'BEGIN{IGNORECASE=1} /^Package:/ {sub(/^[^:]*:[[:space:]]*/, ""); print; exit}' "$control_file")"
+
+            if [[ -z "$pkg" ]]; then
+              echo "无法读取包名：$rel" >&2
+              continue
+            fi
+
+            echo "$pkg optional $category" >> "$OVERRIDE"
+          done
+
+          rm -rf "$TMP_DIR"
+
+          dpkg-scanpackages -m . "$OVERRIDE" /dev/null > "$PACKAGES"
+          gzip -9 -c "$PACKAGES" > "$PACKAGES_GZ"
+          apt-ftparchive release . > Release
+
+          echo "Packages 行数：$(wc -l < "$PACKAGES")"
+          echo "Packages.gz 大小：$(du -h "$PACKAGES_GZ" | cut -f1)"
 
       - name: 提交索引更新
         run: |
