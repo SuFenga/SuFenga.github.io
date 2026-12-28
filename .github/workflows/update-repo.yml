@@ -9,39 +9,35 @@ permissions:
   contents: write
 
 jobs:
-  update:
+  update-packages:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - name: Install tools
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 安装 dpkg 工具
         run: |
           sudo apt-get update
           sudo apt-get install -y dpkg-dev apt-utils gzip
 
-      - name: Generate indexes
+      - name: 生成 Packages
         run: |
-          find . -name "*.deb" -print
+          chmod +x update-repo.sh
+          ./update-repo.sh
 
-          dpkg-scanpackages --multiversion . /dev/null > Packages
-          gzip -9 -c Packages > Packages.gz
-
-          apt-ftparchive \
-            -o APT::FTPArchive::Release::Origin="SuFenga" \
-            -o APT::FTPArchive::Release::Label="YYY" \
-            -o APT::FTPArchive::Release::Suite="stable" \
-            -o APT::FTPArchive::Release::Codename="stable" \
-            -o APT::FTPArchive::Release::Architectures="iphoneos-arm64" \
-            -o APT::FTPArchive::Release::Components="main" \
-            -o APT::FTPArchive::Release::Description="YYY Sileo Repo" \
-            release . > Release
-
-          touch .nojekyll
-
-      - name: Commit indexes
+      - name: 提交索引更新
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Packages Packages.gz Release .nojekyll
-          git diff --staged --quiet || git commit -m "Update Sileo indexes"
-          git push
+
+          git add Packages Packages.gz Release override
+
+          if git diff --cached --quiet; then
+            echo "索引没有变化，跳过提交。"
+          else
+            git commit -m "Update Sileo package indexes"
+            git push
+          fi
