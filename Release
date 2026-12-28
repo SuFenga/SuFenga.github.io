@@ -1,24 +1,24 @@
 Architectures: iphoneos-arm64
 Codename: stable
 Components: main
-Date: Mon, 28 Dec 2026 02:15:17 +0000
+Date: Mon, 28 Dec 2026 02:49:09 +0000
 Description: YYY Sileo Repo
 Label: YYY
 Origin: SuFenga
 Suite: stable
 MD5Sum:
- 402dd20f5fcd640dfc7908304bb252dc              557 Packages
- 75327dd0b953c5a9dfd9f95444715611              475 Packages.gz
- c0a654e2186c7ab3d3489c4be92f8535              171 Release
+ d011f882059fa7564ea049b8ae995b17             1674 Packages
+ aed236e6ccfa9a20ff154f49cf836966             1071 Packages.gz
+ 37a07e69fe3f614960be0ffdd9064db6              171 Release
 SHA1:
- c63f711053291e11cda514e122c4d235f3c2187e              557 Packages
- f1b0c42ca17f5d340314bde266e8167da5e969f0              475 Packages.gz
- 305e7c312179fe095b498b1a2016ab9d8cda5904              171 Release
+ 6beed26f8ac72e97d0763cf6c2ee8a434bb2fa0f             1674 Packages
+ 4693c41f8df90ef4d8999ba1c1fc08d72617ac8a             1071 Packages.gz
+ 571064d98000062ffea837f5f8683c4b154f8b72              171 Release
 SHA256:
- 9622ad8451715187ca2ce36ed70ba4fa589c865fed1a4d113fb0f0ba598f0df1              557 Packages
- c0e03daeb301cb01418acbe3d2f51786f2b404c7fcea2551685b5f69e42eb0fa              475 Packages.gz
- 929c608be1e47bbd2ab6f9cb024a171d3c0396859aaa78b8fdf362aff4c44a76              171 Release
+ a2201e1ca869e9579f1a9e33269afc8b16b9b40ecf5698e6d6f7a19a69170166             1674 Packages
+ b58e6f304b06c94d9c0b86bcd857ecb0361f473002a5a610072ee27a2e9db195             1071 Packages.gz
+ 18c9d4f28af1da427430e9361616663f3b5aefdcef5c484acc38f0e866bba29e              171 Release
 SHA512:
- c9616416b3d4c8273be6754b22c8ffb4bac23ba59330f903135cb1f364efe32fa7c830029ed3e0a02b4f27d08facee8785ba1e08b27cd3ab5fd795339f783dcd              557 Packages
- 5f8787a6dd51f31d1824dd5ea96f3d26b44acd2d3cf3220a03dd99a893de225615d9e1e6fd98298b67b7ed382f9601b2f24ad77fcbb388c06dd9909f15f15585              475 Packages.gz
- cb0be9c69ef7b78943a3bedcbb797a98eeb15300fe40b936c04f09cfce1abf31bde9bd8a91450e09a32cb1692f6cb5550cebd554b58c7e265b9a6e1f38f0951d              171 Release
+ d98a9cbaae23a1e27994836f819b02371e7691f2315fae5aaaa73d886cd94531c29446662e9eb0d6abedee8df9d50b90150406a9871faa66f71ac2b9cbc3db15             1674 Packages
+ 1fc67bb06de2c73f6e39dc17abd0603ebd8712496b9486ab4efd41bf3ff6bb6cb2a810dcbcf67b3f5648350fd1412839abe02005e062c0d35375ce4dfe8ee2da             1071 Packages.gz
+ 580093c6344a824e97a25a39f7747615d58076ac0e1a5df3037477ef3b87553836d081b5fc01eb220f44c3d598797c24c03b4d6f242c8f6bf63ba49782b7d9f6              171 Release
