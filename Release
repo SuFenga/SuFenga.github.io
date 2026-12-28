@@ -1,0 +1,24 @@
+Architectures: iphoneos-arm64
+Codename: stable
+Components: main
+Date: Mon, 28 Dec 2026 02:15:17 +0000
+Description: YYY Sileo Repo
+Label: YYY
+Origin: SuFenga
+Suite: stable
+MD5Sum:
+ 402dd20f5fcd640dfc7908304bb252dc              557 Packages
+ 75327dd0b953c5a9dfd9f95444715611              475 Packages.gz
+ c0a654e2186c7ab3d3489c4be92f8535              171 Release
+SHA1:
+ c63f711053291e11cda514e122c4d235f3c2187e              557 Packages
+ f1b0c42ca17f5d340314bde266e8167da5e969f0              475 Packages.gz
+ 305e7c312179fe095b498b1a2016ab9d8cda5904              171 Release
+SHA256:
+ 9622ad8451715187ca2ce36ed70ba4fa589c865fed1a4d113fb0f0ba598f0df1              557 Packages
+ c0e03daeb301cb01418acbe3d2f51786f2b404c7fcea2551685b5f69e42eb0fa              475 Packages.gz
+ 929c608be1e47bbd2ab6f9cb024a171d3c0396859aaa78b8fdf362aff4c44a76              171 Release
+SHA512:
+ c9616416b3d4c8273be6754b22c8ffb4bac23ba59330f903135cb1f364efe32fa7c830029ed3e0a02b4f27d08facee8785ba1e08b27cd3ab5fd795339f783dcd              557 Packages
+ 5f8787a6dd51f31d1824dd5ea96f3d26b44acd2d3cf3220a03dd99a893de225615d9e1e6fd98298b67b7ed382f9601b2f24ad77fcbb388c06dd9909f15f15585              475 Packages.gz
+ cb0be9c69ef7b78943a3bedcbb797a98eeb15300fe40b936c04f09cfce1abf31bde9bd8a91450e09a32cb1692f6cb5550cebd554b58c7e265b9a6e1f38f0951d              171 Release
