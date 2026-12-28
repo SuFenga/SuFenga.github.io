@@ -30,7 +30,6 @@ jobs:
           OVERRIDE="override"
           PACKAGES="Packages"
           PACKAGES_GZ="Packages.gz"
-          TMP_DIR=".tmp-deb"
 
           EXCLUDE_DIRS=(
             ".git"
@@ -38,7 +37,6 @@ jobs:
             ".jekyll-cache"
             "_site"
             "node_modules"
-            ".tmp-deb"
           )
 
           is_excluded() {
@@ -48,9 +46,6 @@ jobs:
             done
             return 1
           }
-
-          rm -rf "$TMP_DIR"
-          mkdir -p "$TMP_DIR"
 
           : > "$OVERRIDE"
 
@@ -63,34 +58,18 @@ jobs:
               continue
             fi
 
-            work="$TMP_DIR/$(printf '%s' "$rel" | sha256sum | awk '{print $1}')"
-            mkdir -p "$work"
+            # 直接从 deb 的 control 数据流读取，避免临时目录权限问题
+            control_text="$(dpkg-deb --ctrl-tarfile "$deb" 2>/dev/null | tar -xO ./control 2>/dev/null || true)"
 
-            ar x "$deb" --output "$work"
-
-            control_file=""
-            for candidate in "$work"/control.tar.* "$work"/control; do
-              [[ -f "$candidate" ]] || continue
-
-              case "$candidate" in
-                *.tar.gz) tar -xzf "$candidate" -C "$work" ;;
-                *.tar.xz) tar -xJf "$candidate" -C "$work" ;;
-                *.tar.zst) zstd -dc "$candidate" | tar -xf - -C "$work" ;;
-                *) cp "$candidate" "$work/control" ;;
-              esac
-
-              if [[ -f "$work/control" ]]; then
-                control_file="$work/control"
-                break
-              fi
-            done
-
-            if [[ -z "$control_file" ]]; then
-              echo "无法读取 control：$rel" >&2
-              continue
+            if [[ -z "$control_text" ]]; then
+              control_text="$(dpkg-deb -f "$deb" 2>/dev/null || true)"
             fi
 
-            pkg="$(awk 'BEGIN{IGNORECASE=1} /^Package:/ {sub(/^[^:]*:[[:space:]]*/, ""); print; exit}' "$control_file")"
+            pkg="$(printf '%s\n' "$control_text" | awk 'BEGIN{IGNORECASE=1} /^Package:/ {sub(/^[^:]*:[[:space:]]*/, ""); print; exit}')"
+
+            if [[ -z "$pkg" ]]; then
+              pkg="$(printf '%s\n' "$control_text" | grep -m1 -i '^Package:' | sed 's/^[^:]*:[[:space:]]*//')"
+            fi
 
             if [[ -z "$pkg" ]]; then
               echo "无法读取包名：$rel" >&2
@@ -99,8 +78,6 @@ jobs:
 
             echo "$pkg optional $category" >> "$OVERRIDE"
           done
-
-          rm -rf "$TMP_DIR"
 
           dpkg-scanpackages -m . "$OVERRIDE" /dev/null > "$PACKAGES"
           gzip -9 -c "$PACKAGES" > "$PACKAGES_GZ"
