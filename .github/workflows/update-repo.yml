@@ -27,12 +27,9 @@ jobs:
         run: |
           set -euo pipefail
 
-          OVERRIDE="override"
           PACKAGES="Packages"
           PACKAGES_GZ="Packages.gz"
           TMP_ROOT=".tmp-repo"
-          DEB_ROOT="$TMP_ROOT/debs"
-          CTRL_ROOT="$TMP_ROOT/control"
 
           EXCLUDE_DIRS=(
             ".git"
@@ -52,9 +49,9 @@ jobs:
           }
 
           rm -rf "$TMP_ROOT"
-          mkdir -p "$DEB_ROOT" "$CTRL_ROOT"
+          mkdir -p "$TMP_ROOT"
 
-          : > "$OVERRIDE"
+          : > "$PACKAGES"
 
           find . -type f -name "*.deb" -print0 | while IFS= read -r -d '' deb; do
             rel="${deb#./}"
@@ -66,12 +63,9 @@ jobs:
             fi
 
             safe_name="$(printf '%s' "$rel" | sha256sum | awk '{print $1}')"
-            work="$DEB_ROOT/$safe_name"
-            ctrl_dir="$CTRL_ROOT/$safe_name"
+            work="$TMP_ROOT/$safe_name"
+            mkdir -p "$work"
 
-            mkdir -p "$work" "$ctrl_dir"
-
-            # 只解包 deb 的归档结构，不调用 dpkg-deb
             ar x "$deb" --output "$work"
             chmod -R u+rwX "$work" 2>/dev/null || true
 
@@ -83,43 +77,62 @@ jobs:
             fi
 
             case "$control_archive" in
-              *.tar.gz) tar -xzf "$control_archive" -C "$ctrl_dir" ;;
-              *.tar.xz) tar -xJf "$control_archive" -C "$ctrl_dir" ;;
-              *.tar.zst) zstd -dc "$control_archive" | tar -xf - -C "$ctrl_dir" ;;
-              *) cp "$control_archive" "$ctrl_dir/control" ;;
+              *.tar.gz) tar -xzf "$control_archive" -C "$work" ;;
+              *.tar.xz) tar -xJf "$control_archive" -C "$work" ;;
+              *.tar.zst) zstd -dc "$control_archive" | tar -xf - -C "$work" ;;
+              *) cp "$control_archive" "$work/control" ;;
             esac
 
-            chmod -R u+rwX "$ctrl_dir" 2>/dev/null || true
-
-            if [[ ! -f "$ctrl_dir/control" ]]; then
+            if [[ ! -f "$work/control" ]]; then
               echo "control 解包失败：$rel" >&2
               continue
             fi
 
-            pkg="$(awk 'BEGIN{IGNORECASE=1} /^Package:/ {sub(/^[^:]*:[[:space:]]*/, ""); print; exit}' "$ctrl_dir/control")"
+            # 读取原 control，并把 Section 强制改成一级分类目录
+            awk -v section="$category" '
+              BEGIN {
+                printed_section = 0
+                in_package = 0
+              }
+              /^Package:/ {
+                in_package = 1
+              }
+              /^[[:space:]]/ {
+                if (in_package) print
+                next
+              }
+              {
+                if (in_package) {
+                  if ($1 == "Section:") {
+                    print "Section: " section
+                    printed_section = 1
+                  } else {
+                    print
+                  }
+                } else {
+                  print
+                }
+              }
+              END {
+                if (in_package && !printed_section) {
+                  print "Section: " section
+                }
+              }
+            ' "$work/control" > "$TMP_ROOT/package-control"
 
-            if [[ -z "$pkg" ]]; then
-              echo "无法读取包名：$rel" >&2
-              continue
-            fi
+            # 计算文件大小和 MD5
+            size="$(stat -c '%s' "$deb")"
+            md5="$(md5sum "$deb" | awk '{print $1}')"
 
-            # 把原始 deb 复制到临时扫描目录，保持相对路径
-            target_deb="$DEB_ROOT/$safe_name.deb"
-            cp "$deb" "$target_deb"
-            chmod u+rw "$target_deb"
-
-            # 让 dpkg-scanpackages 扫描临时目录时，使用我们解出的 control
-            mkdir -p "$DEB_ROOT/$safe_name/DEBIAN"
-            cp "$ctrl_dir/control" "$DEB_ROOT/$safe_name/DEBIAN/control"
-
-            echo "$pkg optional $category" >> "$OVERRIDE"
+            # 追加 Filename、Size、MD5sum
+            {
+              cat "$TMP_ROOT/package-control"
+              printf 'Filename: %s\n' "$rel"
+              printf 'Size: %s\n' "$size"
+              printf 'MD5sum: %s\n' "$md5"
+              printf '\n'
+            } >> "$PACKAGES"
           done
-
-          # 扫描临时目录，避免 dpkg-scanpackages 再次读取原 deb 时触发 /tmp 权限问题
-          dpkg-scanpackages -m "$DEB_ROOT" "$OVERRIDE" /dev/null > "$PACKAGES"
-
-          # 修正文件名路径，让 Sileo 能从仓库根目录下载
-          sed -i "s|^Filename: $DEB_ROOT/|Filename: |" "$PACKAGES"
 
           gzip -9 -c "$PACKAGES" > "$PACKAGES_GZ"
           apt-ftparchive release . > Release
@@ -128,14 +141,13 @@ jobs:
 
           echo "Packages 行数：$(wc -l < "$PACKAGES")"
           echo "Packages.gz 大小：$(du -h "$PACKAGES_GZ" | cut -f1)"
-        fi
 
       - name: 提交索引更新
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add Packages Packages.gz Release override
+          git add Packages Packages.gz Release
 
           if git diff --cached --quiet; then
             echo "索引没有变化，跳过提交。"
