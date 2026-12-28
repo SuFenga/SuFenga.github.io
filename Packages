@@ -10,9 +10,11 @@ Author: 苏苏
 Sponsor: 搬运工
 Icon: https://chinesebuilding.club/pic/cydia.png
 Description: 此插件偏向于更换非官方电池的用户(一“件”全包)* 支持 iOS15-iOS16* 移除“设置-电池-电池健康与充电”的提醒并显示健康值* 移除桌面上的设置角标（只显示 15 天）* 移除“关于本机”页面中-部件和服务历史记录下的未知部件提醒（如：电池-未知部件）非常的不错，nice！
-Filename: 系统/电池提醒.deb
+Filename: ./系统/电池提醒.deb
 Size: 8600
 MD5sum: 648ac75a86fc0005ff922f9fc90348d4
+SHA1: 35876f72b09b1c77a9d57f5183e1b68d5f6cf9d0
+SHA256: 0650a7abe1e9b802dc097360f6b06e54be3a2532bde0a5cb978b6b2abc8502b9
 
 Package: com.sharehotspotvpn.tweak
 Name: VPN热点共享
@@ -27,9 +29,11 @@ Depiction: https://temple002.github.io/zhuifeng/depictions/sharehotspotvpn.html
 Architecture: iphoneos-arm64
 Version: 1.4.7
 Installed-Size: 1200
-Filename: 网络/Vpn热点共享.deb
+Filename: ./网络/Vpn热点共享.deb
 Size: 119100
 MD5sum: eac34afdf9d031cad95210be90313cae
+SHA1: a69f4c6cc9ecb00cfe0fb6f16c75cfe1dba81378
+SHA256: cb816c47242ad4a53c290f4ca80d98a6d1376e05f542fbf4f70dab28237e989f
 
 Package: com.7513.xmastree
 Name: XmasTree
@@ -41,7 +45,9 @@ Author: 7513
 Section: 美化
 Depends: mobilesubstrate (>= 0.9.5000), preferenceloader
 Installed-Size: 361
-Filename: 美化/XmasTree_1.0_iphoneos-arm64.deb
+Filename: ./美化/XmasTree_1.0_iphoneos-arm64.deb
 Size: 369764
 MD5sum: e924a5669b7fdb81168932eae35de202
+SHA1: ebccd5d4771913739110884dfd6ce5c8f39031e0
+SHA256: 50496d413f2f8e963b433fd2ca576ef08274b784a64c2b7e01d4aa39189af475
 
