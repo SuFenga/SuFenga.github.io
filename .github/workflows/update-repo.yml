@@ -21,7 +21,7 @@ jobs:
       - name: 安装工具
         run: |
           sudo apt-get update
-          sudo apt-get install -y dpkg-dev apt-utils gzip
+          sudo apt-get install -y dpkg-dev apt-utils gzip zstd
 
       - name: 生成分类索引
         run: |
@@ -57,31 +57,13 @@ jobs:
               continue
             fi
 
-            control_member="$(ar t "$deb" | grep -E '^control\.tar\.(gz|xz|zst)$|^control$' | head -n 1 || true)"
+            echo "处理：$rel，分类：$category" >&2
 
-            if [[ -z "$control_member" ]]; then
-              echo "找不到 control 归档：$rel" >&2
-              continue
-            fi
+            control_text="$(dpkg-deb --ctrl-tarfile "$deb" | tar -xO ./control 2>/dev/null || dpkg-deb --ctrl-tarfile "$deb" | tar -xO control 2>/dev/null)"
 
-            case "$control_member" in
-              *.tar.gz)
-                control_text="$(ar p "$deb" "$control_member" | tar -xzO ./control 2>/dev/null || true)"
-                ;;
-              *.tar.xz)
-                control_text="$(ar p "$deb" "$control_member" | tar -xJO ./control 2>/dev/null || true)"
-                ;;
-              *.tar.zst)
-                control_text="$(ar p "$deb" "$control_member" | zstd -dc | tar -xO ./control 2>/dev/null || true)"
-                ;;
-              *)
-                control_text="$(ar p "$deb" "$control_member" 2>/dev/null || true)"
-                ;;
-            esac
-
-            if [[ -z "$control_text" ]]; then
+            if [ -z "$control_text" ]; then
               echo "无法读取 control：$rel" >&2
-              continue
+              exit 1
             fi
 
             final_control="$(printf '%s\n' "$control_text" | awk -v section="$category" '
@@ -89,13 +71,16 @@ jobs:
                 printed_section = 0
                 in_package = 0
               }
+
               /^Package:/ {
                 in_package = 1
               }
+
               /^[[:space:]]/ {
                 if (in_package) print
                 next
               }
+
               {
                 if (in_package) {
                   if ($1 == "Section:") {
@@ -108,6 +93,7 @@ jobs:
                   print
                 }
               }
+
               END {
                 if (in_package && !printed_section) {
                   print "Section: " section
@@ -117,20 +103,37 @@ jobs:
 
             size="$(stat -c '%s' "$deb")"
             md5="$(md5sum "$deb" | awk '{print $1}')"
+            sha1="$(sha1sum "$deb" | awk '{print $1}')"
+            sha256="$(sha256sum "$deb" | awk '{print $1}')"
 
             {
               printf '%s\n' "$final_control"
-              printf 'Filename: %s\n' "$rel"
+              printf 'Filename: ./%s\n' "$rel"
               printf 'Size: %s\n' "$size"
               printf 'MD5sum: %s\n' "$md5"
+              printf 'SHA1: %s\n' "$sha1"
+              printf 'SHA256: %s\n' "$sha256"
               printf '\n'
             } >> "$PACKAGES"
           done
 
           gzip -9 -c "$PACKAGES" > "$PACKAGES_GZ"
-          apt-ftparchive release . > Release
 
-          echo "Packages 行数：$(wc -l < "$PACKAGES")"
+          cat > release.conf <<'EOF'
+          APT::FTPArchive::Release::Origin "SuFenga Source";
+          APT::FTPArchive::Release::Label "SuFenga Source";
+          APT::FTPArchive::Release::Suite "stable";
+          APT::FTPArchive::Release::Version "1.0";
+          APT::FTPArchive::Release::Codename "sufenga";
+          APT::FTPArchive::Release::Architectures "iphoneos-arm iphoneos-arm64 iphoneos-arm64e";
+          APT::FTPArchive::Release::Components "main";
+          APT::FTPArchive::Release::Description "SuFenga Sileo repository";
+          EOF
+
+          apt-ftparchive release -c release.conf . > Release
+          rm -f release.conf
+
+          echo "Packages 条目数：$(grep -c '^Package:' "$PACKAGES" || true)"
           echo "Packages.gz 大小：$(du -h "$PACKAGES_GZ" | cut -f1)"
 
       - name: 提交索引更新
