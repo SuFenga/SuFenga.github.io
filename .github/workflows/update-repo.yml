@@ -18,7 +18,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: 安装 dpkg 工具
+      - name: 安装工具
         run: |
           sudo apt-get update
           sudo apt-get install -y dpkg-dev apt-utils gzip
@@ -30,6 +30,9 @@ jobs:
           OVERRIDE="override"
           PACKAGES="Packages"
           PACKAGES_GZ="Packages.gz"
+          TMP_ROOT=".tmp-repo"
+          DEB_ROOT="$TMP_ROOT/debs"
+          CTRL_ROOT="$TMP_ROOT/control"
 
           EXCLUDE_DIRS=(
             ".git"
@@ -37,6 +40,7 @@ jobs:
             ".jekyll-cache"
             "_site"
             "node_modules"
+            ".tmp-repo"
           )
 
           is_excluded() {
@@ -46,6 +50,9 @@ jobs:
             done
             return 1
           }
+
+          rm -rf "$TMP_ROOT"
+          mkdir -p "$DEB_ROOT" "$CTRL_ROOT"
 
           : > "$OVERRIDE"
 
@@ -58,33 +65,70 @@ jobs:
               continue
             fi
 
-            # 直接从 deb 的 control 数据流读取，避免临时目录权限问题
-            control_text="$(dpkg-deb --ctrl-tarfile "$deb" 2>/dev/null | tar -xO ./control 2>/dev/null || true)"
+            safe_name="$(printf '%s' "$rel" | sha256sum | awk '{print $1}')"
+            work="$DEB_ROOT/$safe_name"
+            ctrl_dir="$CTRL_ROOT/$safe_name"
 
-            if [[ -z "$control_text" ]]; then
-              control_text="$(dpkg-deb -f "$deb" 2>/dev/null || true)"
+            mkdir -p "$work" "$ctrl_dir"
+
+            # 只解包 deb 的归档结构，不调用 dpkg-deb
+            ar x "$deb" --output "$work"
+            chmod -R u+rwX "$work" 2>/dev/null || true
+
+            control_archive="$(find "$work" -maxdepth 1 -type f \( -name 'control.tar.*' -o -name 'control' \) | head -n 1)"
+
+            if [[ -z "$control_archive" ]]; then
+              echo "找不到 control：$rel" >&2
+              continue
             fi
 
-            pkg="$(printf '%s\n' "$control_text" | awk 'BEGIN{IGNORECASE=1} /^Package:/ {sub(/^[^:]*:[[:space:]]*/, ""); print; exit}')"
+            case "$control_archive" in
+              *.tar.gz) tar -xzf "$control_archive" -C "$ctrl_dir" ;;
+              *.tar.xz) tar -xJf "$control_archive" -C "$ctrl_dir" ;;
+              *.tar.zst) zstd -dc "$control_archive" | tar -xf - -C "$ctrl_dir" ;;
+              *) cp "$control_archive" "$ctrl_dir/control" ;;
+            esac
 
-            if [[ -z "$pkg" ]]; then
-              pkg="$(printf '%s\n' "$control_text" | grep -m1 -i '^Package:' | sed 's/^[^:]*:[[:space:]]*//')"
+            chmod -R u+rwX "$ctrl_dir" 2>/dev/null || true
+
+            if [[ ! -f "$ctrl_dir/control" ]]; then
+              echo "control 解包失败：$rel" >&2
+              continue
             fi
+
+            pkg="$(awk 'BEGIN{IGNORECASE=1} /^Package:/ {sub(/^[^:]*:[[:space:]]*/, ""); print; exit}' "$ctrl_dir/control")"
 
             if [[ -z "$pkg" ]]; then
               echo "无法读取包名：$rel" >&2
               continue
             fi
 
+            # 把原始 deb 复制到临时扫描目录，保持相对路径
+            target_deb="$DEB_ROOT/$safe_name.deb"
+            cp "$deb" "$target_deb"
+            chmod u+rw "$target_deb"
+
+            # 让 dpkg-scanpackages 扫描临时目录时，使用我们解出的 control
+            mkdir -p "$DEB_ROOT/$safe_name/DEBIAN"
+            cp "$ctrl_dir/control" "$DEB_ROOT/$safe_name/DEBIAN/control"
+
             echo "$pkg optional $category" >> "$OVERRIDE"
           done
 
-          dpkg-scanpackages -m . "$OVERRIDE" /dev/null > "$PACKAGES"
+          # 扫描临时目录，避免 dpkg-scanpackages 再次读取原 deb 时触发 /tmp 权限问题
+          dpkg-scanpackages -m "$DEB_ROOT" "$OVERRIDE" /dev/null > "$PACKAGES"
+
+          # 修正文件名路径，让 Sileo 能从仓库根目录下载
+          sed -i "s|^Filename: $DEB_ROOT/|Filename: |" "$PACKAGES"
+
           gzip -9 -c "$PACKAGES" > "$PACKAGES_GZ"
           apt-ftparchive release . > Release
 
+          rm -rf "$TMP_ROOT"
+
           echo "Packages 行数：$(wc -l < "$PACKAGES")"
           echo "Packages.gz 大小：$(du -h "$PACKAGES_GZ" | cut -f1)"
+        fi
 
       - name: 提交索引更新
         run: |
