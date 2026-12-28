@@ -1,3 +1,116 @@
+Conflicts: ai.akemi.appsyncunified
+Depends: firmware (>= 15.0), mobilesubstrate (>= 0.9.5100), firmware (<= 18.2)
+Maintainer: Karen/あけみ <karen@akemi.ai>
+Package: com.dao.appsyncunified
+Name: AppSyncUnified(RootHide)
+Description: AppSync Unified 是一款插件，允许用户在其 iOS 设备上自由安装临时签名、伪签名、未签名或过期的 IPA 应用包。
+Section: 工具
+Author: Karen/あけみ, Linus Yang <karen@akemi.ai>
+Architecture: iphoneos-arm64e
+Version: 116.0
+Installed-Size: 508
+Filename: ./工具/Encore Lite依赖.deb
+Size: 30542
+MD5sum: 9a43d27be11b42735759a1665e516545
+SHA1: 8d93cc37b3df7dfc299275a0a93ee1c292f5b466
+SHA256: f0148bba5280576b49e5b79ec2d6cc2cc8cb679564ef92136b737ca00a5d4a2d
+
+Package: com.cydiabc.prefnest-roothide
+Version: 1.2.3
+Description: 整理设置首页，集中收纳越狱插件，具体效果预览截图
+A12: 1
+Section: 工具
+Maintainer: mlgm
+Depends: mobilesubstrate, firmware (>= 15.0), preferenceloader
+Architecture: iphoneos-arm64e
+Installed-Size: 888
+Name: PrefNest设置归类-Roothide
+Author: mlgm
+Sponsor: Ai-小苹果™
+Icon: file:///Applications/Cydia.app/Sections/System.png
+Icon2: 17.png
+Filename: ./工具/插件归类.deb
+Size: 171482
+MD5sum: 94e318f20951e668c6a81d4138d5d733
+SHA1: 17d0372dfe836244093a5de27842823c978e313a
+SHA256: 92fcc33ff93bb7a75e3038ab44b7b71acc9d60f6de011ebcea05584f4d74f13a
+
+Package: com.iosdump.appdata
+Name: AppData
+Version: 2.7.5
+Description: 在主屏幕查看应用数据与管理应用
+Section: 工具
+Depends: firmware (>= 11.0), mobilesubstrate, preferenceloader
+Conflicts:com.netskao.appdatas, com.netskao.appdata, cn.zqbb.appdata, com.fouadraheb.appdata
+Architecture: iphoneos-arm64e
+Author: iosdump
+Maintainer: iosdump
+Icon: file:///Library/PreferenceBundles/AppDataPrefs.bundle/AppData@3x.png
+Pre-Depends: rootless-compat(>= 0.9)
+Filename: ./工具/AppData.deb
+Size: 3950972
+MD5sum: 40ddc81b1b68b6986a140249a548e1a3
+SHA1: 09309a4237d83460527eb8a34bcf08a48044fe9c
+SHA256: 422c963b9ed8535459b0b3c49b44a9e0708e6e3eb0007e76c361ef79364c6b0a
+
+Package: byg.iosios.net.advertisement
+Version: 3.0
+Section: 工具
+Maintainer: 搬运工
+Depends: mobilesubstrate (>= 0.9.6100), firmware (>= 14.0)
+Conflicts: com.daodao.rootless.vfa,netskao.weibonoads-rootless,com.swing.dpnoads,com.tencent.live4iphone,netskao.ppxnoads-rootless,netskao.blblnoads-rootless,byg.iosios.net.weifeng.rootless,byg.iosios.net.baidudisk.rootless,com.lenglengyu.killads-rootless,netskao.xhsnoads-rootless,byg.iosios.net.killads-rootless,byg.iosios.net.bilibilinoad.rootless,com.snail.bilibilinoad.rootless,byg.iosios.net.csdn.rootless,byg.iosios.net.xhsnoads-rootless,byg.iosios.net.ppxnoads-rootless,com.swing.ddmcnoads,com.swi
+Architecture: iphoneos-arm64
+Installed-Size: 1897
+Name: 广告终结者-Rootless
+Author: 机车主&来了老弟&iOSign
+Sponsor: 搬运工
+Icon: https://chinesebuilding.club/pic/cydia.png
+Description: 本插件无设置项！安装即生效！广告终结者，一款免费的去广告插件，可谓越狱必装插件，创意由来了老弟提起制作，搬运工源维护更新！其中特别感谢iOSign,Netskao,SWING,Wkk等人为大家提供如此多的去广告插件，如果有安装相同软件的去广告插件，导致sileo无法安装以及软件闪退，建议先删除，防止冲突！广告终结者不涉及系统层注入，不会引起系统崩溃重启，放心使用！软件闪退可使用Choicy禁止插件注入该软件！广告终结者永远免费更新，后续会支持越来越多的软件！再说一遍，有问题可使用Choicy禁止插件注入该软件！不是所有软件都能去广告，你觉得没有用就卸载，不用反馈！因为本来就是自用免费插件！至少我觉得有用！隐根转换除非你把手机设置不灭屏，在转换界面等一小时，不然别尝试了！
+Filename: ./工具/广告终结者.deb
+Size: 6356766
+MD5sum: 08b50b8bd16860db1af4dd093452652c
+SHA1: 57f2147d8f3181bb62bb669a3d6eae12e10ff4c8
+SHA256: cf2a6ce401c88d0fcb71fb490960ed0f16e9f35f954a1f127ffa7b96d6d97896
+
+Package: com.wkk.sileofaststart
+Name: Sileo Fast Start
+Description: 禁止 sileo 每次进入都自动化刷新拖慢用户的等待行为，以便于更高效的管理与加载已安装的插件，便于用户卸载/安装插件，支持Dopamine 与 relaxin 所有的越狱设备，需要刷新源与插件需手动刷新。
+Maintainer: wkk
+Author: wkk
+Section: 工具
+Icon: https://s1.imagehub.cc/images/2025/12/26/29fda3e52ac78c6958ecf3b5dac18673.png
+Depends: mobilesubstrate (>= 0.9.5000), firmware (>= 15.0)
+Architecture: iphoneos-arm64e
+Version: 1.0-2
+Installed-Size: 208
+Filename: ./工具/Sileo禁止启动刷新源.deb
+Size: 21848
+MD5sum: 5d9e96e5de372ec40312431ca022d39e
+SHA1: 32a6b6879c0dc39facd8cbe5cb20f9005a10d611
+SHA256: fb44b853a460ed7e909ee63b18aa8c92472053c0812c732eb887c4740ae5d568
+
+Package: dev.px86.encore-lite
+Name: Encore Lite
+Version: 0.5.5
+Architecture: iphoneos-arm64e
+Section: 工具
+Maintainer: px86 <68357832+px86-dev@users.noreply.github.com>
+Author: px86
+Depends: firmware (>= 16.0), ellekit (>= 1.2), ai.akemi.appsyncunified | xyz.cypwn.appsyncunified | net.angelxwind.appsyncunified | com.dao.appsyncunified, ldid, launchctl
+Conflicts: dev.px86.encore-lite17
+Replaces: dev.px86.encore-lite17
+Description: Run App Store apps that need a newer iOS, up to iOS 18.
+ Get an app from the App Store as usual. Encore Lite lets your iPhone install it,
+ then adapts it on the phone so it opens. This takes a moment after each
+ install or update, and opening the app before that says so. Not every app
+ works.
+Installed-Size: 42891
+Filename: ./工具/Encore Lite.deb
+Size: 4833412
+MD5sum: f520192cf950cfef50f7ed3cecd9c624
+SHA1: 7e6488150bd728fbe0c3dd0aebe876df51ac3735
+SHA256: d193c611f4de2ae482e19486509e3ddc67d13cc2be2e33649f3a6f866c2d1387
+
 Package: com.cracklock.7513
 Name: 熄屏幻术
 Description: 熄屏幻术（FadeCraft）—— 20 种熄屏 / 锁屏动画，按电源键的瞬间把真实画面打碎、吹散或溶解。内置碎屏、像素消散、百叶窗、信号故障、CRT 关机、竖条翻牌、旋涡吸入、灰烬升腾、风沙吹散、条带垂落、波纹扭曲、方块散开、螺旋甩出、漆皮剥落、灯管熄灭、烟尘飘散、柏林溶解、灭霸响指、缩小淡出、碎屑弹射。可在设置里勾选多种效果随机播放，每种效果都能单独调整时长、颗粒大小、力度等参数。
